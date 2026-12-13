@@ -32,6 +32,15 @@ tar -xf xcpng-riscv64-rpms-round-28.tar
 cd xcpng-riscv64-rpms-round-28 && sha256sum -c SHA256SUMS
 ```
 
+As a remote dnf repository, from round 38 on: the binary RPMs of each round are also attached to its release one by one, and GitHub Pages serves their metadata, so dnf can install straight from here.
+
+```bash
+curl -fsSL -o /etc/yum.repos.d/xcpng-riscv64.repo https://gounthar.github.io/xcpng-riscv64-rpms/xcpng-riscv64.repo
+dnf install xapi-core xapi-xe xenopsd-xc xen-tools
+```
+
+That repo file follows the newest round (`latest/`). To stay on one round, use `https://gounthar.github.io/xcpng-riscv64-rpms/round-38/` as `baseurl` instead. The packages are unsigned, hence `gpgcheck=0` in the file. On a SpacemiT K3 dom0, `dnf repoquery` listed round 38's 63 packages and `dnf reinstall --downloadonly vmss` fetched its RPM from the release; no full install from this repository has been run yet.
+
 As a local dnf repository, on a riscv64 Kitten system or in a Kitten root:
 
 ```bash
