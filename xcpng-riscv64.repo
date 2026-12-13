@@ -1,0 +1,7 @@
+# Experimental, unsigned riscv64 XCP-ng packages, latest round.
+# See https://github.com/gounthar/xcpng-riscv64-rpms before using them.
+[xcpng-riscv64]
+name=XCP-ng riscv64 (experimental, unsigned)
+baseurl=https://gounthar.github.io/xcpng-riscv64-rpms/latest/
+gpgcheck=0
+enabled=1
