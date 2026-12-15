@@ -41,7 +41,7 @@ dnf install xapi-core xapi-xe xenopsd-xc xen-tools
 
 That repo file follows the newest round (`latest/`). To stay on one round, use `https://gounthar.github.io/xcpng-riscv64-rpms/round-39/` as `baseurl` instead.
 
-Since round 39 the RPMs and the metadata are signed, and the repo file turns both checks on (`gpgcheck=1`, `repo_gpgcheck=1`). dnf asks you to accept the key the first time: its fingerprint is `B76D A1F3 D0E1 5846 A2F2 CEAB 5F62 3D9E BAD8 9151`. If you downloaded the repo file before that, it still has `gpgcheck=0`: download it again. Rounds 38 and older are unsigned, so dnf refuses them with these settings. The RPMs inside the release tarballs are unsigned too.
+Since round 39 the RPMs and the metadata are signed, and the repo file turns both checks on (`gpgcheck=1`, `repo_gpgcheck=1`). dnf asks you to accept the key the first time: its fingerprint is `B76D A1F3 D0E1 5846 A2F2 CEAB 5F62 3D9E BAD8 9151`. If you downloaded the repo file before that, it still has `gpgcheck=0`: download it again. If you had set `baseurl` to one round, set it again afterwards: the new file points at `latest/`. Rounds 38 and older are unsigned, so dnf refuses them with these settings. The RPMs inside the release tarballs are unsigned too.
 
 On a SpacemiT K3 dom0, `dnf repoquery` listed round 38's 63 packages and `dnf reinstall --downloadonly vmss` fetched its RPM from the release. Round 39 was installed there with `dnf upgrade` and both checks on (see the round 39 notes); a clean install has not been run.
 
