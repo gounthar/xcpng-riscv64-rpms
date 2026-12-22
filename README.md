@@ -7,6 +7,8 @@ dom0. They are what the RISC-V dom0 in our QEMU test environment, and on a Space
 branches, and tested only in QEMU (TCG) and, since round 23, on one SpacemiT K3 board. Use them to reproduce or work on XCP-ng on RISC-V,
 not to run anything you care about.
 
+> **Known problem:** in every published round from 17 to 41, a dom0 that boots the `kernel-xcpng-riscv64` package can't manage VMs: `xenstored` and `xl` fail. We found the missing kernel fix by reading each round's kernel, and saw the failure on a later, unpublished build with the same kernel source. The package also has no support for the SpacemiT K3: that board needs its own kernel.
+
 ## What is in a release
 
 Each release is one tarball, named after the build round, holding:
