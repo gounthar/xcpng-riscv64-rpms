@@ -7,7 +7,7 @@ dom0. They are what the RISC-V dom0 in our QEMU test environment, and on a Space
 branches, and tested only in QEMU (TCG) and, since round 23, on one SpacemiT K3 board. Use them to reproduce or work on XCP-ng on RISC-V,
 not to run anything you care about.
 
-> **Known problem:** in rounds 23 to 28, 32 to 34 and 36 to 41, a dom0 that boots the `kernel-xcpng-riscv64` package can't manage VMs: `xenstored` and `xl` fail. Use round 43 or later, where the kernel has the missing fix. We booted rounds 23 and 41 in QEMU and saw the failure; for the others we only read the kernel. No round's kernel package supports the SpacemiT K3: that board needs its own kernel.
+> **Known problem:** in rounds 23 to 28, 32 to 34 and 36 to 41, a dom0 that boots the `kernel-xcpng-riscv64` package can't manage VMs: `xenstored` and `xl` fail. Use round 43 or later, where the kernel has the missing fix. We booted rounds 23 and 41 in QEMU and saw the failure; for the others we only read the kernel. `kernel-xcpng-riscv64` doesn't support the SpacemiT K3. That board needs `kernel-xcpng-riscv64-k3`, which rounds 44 and later have.
 
 ## What is in a release
 
@@ -41,9 +41,13 @@ curl -fsSL -o /etc/yum.repos.d/xcpng-riscv64.repo https://gounthar.github.io/xcp
 dnf install xapi-core xapi-xe xenopsd-xc xen-tools
 ```
 
+To update a host from round 43 or earlier, read the notes of round 47 first: some hosts need two commands instead of `dnf upgrade`.
+
 That repo file follows the newest round (`latest/`). To stay on one round, use `https://gounthar.github.io/xcpng-riscv64-rpms/round-39/` as `baseurl` instead.
 
-Since round 39 the RPMs and the metadata are signed, and the repo file turns both checks on (`gpgcheck=1`, `repo_gpgcheck=1`). dnf asks you to accept the key the first time: its fingerprint is `B76D A1F3 D0E1 5846 A2F2 CEAB 5F62 3D9E BAD8 9151`. If you downloaded the repo file before that, it still has `gpgcheck=0`: download it again. If you had set `baseurl` to one round, set it again afterwards: the new file points at `latest/`. Rounds 38 and older are unsigned, so dnf refuses them with these settings. The RPMs inside the release tarballs are unsigned too.
+Rounds 44 to 46 are unsigned test builds: they are only on their release pages, and `latest/` went from round 43 to round 47.
+
+Since round 39 the RPMs and the metadata are signed, and the repo file turns both checks on (`gpgcheck=1`, `repo_gpgcheck=1`). dnf asks you to accept the key the first time: its fingerprint is `B76D A1F3 D0E1 5846 A2F2 CEAB 5F62 3D9E BAD8 9151`. If you downloaded the repo file before that, it still has `gpgcheck=0`: download it again. If you had set `baseurl` to one round, set it again afterwards: the new file points at `latest/`. Rounds 38 and older are unsigned, so dnf refuses them with these settings. The RPMs inside the release tarballs are unsigned too, except in round 47 and later.
 
 On a SpacemiT K3 dom0, `dnf repoquery` listed round 38's 63 packages and `dnf reinstall --downloadonly vmss` fetched its RPM from the release. Round 39 was installed there with `dnf upgrade` and both checks on (see the round 39 notes); a clean install has not been run.
 
